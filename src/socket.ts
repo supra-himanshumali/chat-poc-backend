@@ -21,11 +21,33 @@ export const initializeSocket = (server: HttpServer) => {
             const { room, message } = data;
             console.log(`Received message in room ${room}:`, message);
             
-            // Save to DB
-            await saveMessage(message.sender, message.content, room);
+            let encryptionData;
+            if (typeof message === 'object' && message.ciphertext) {
+                // It's an encrypted payload
+                encryptionData = {
+                    iv: message.iv,
+                    ciphertext: message.ciphertext,
+                    tag: message.tag
+                };
+            } else {
+                console.error("Received non-encrypted message, ignoring save to DB");
+                return;
+            }
+
+            await saveMessage(message.sender, room, encryptionData);
             
             io.to(room).emit("receive_message", message);
             console.log(`Emitted receive_message to room ${room}`);
+
+            // Also emit to recipient's personal room for notifications/list updates
+            const [wallet1, wallet2] = room.split('_');
+            const recipient = wallet1 === message.sender.toLowerCase() ? wallet2 : wallet1; // Ensure sender comparison is safe
+            // Note: room is already constructed from lowercased addresses by frontend, so wallet1/wallet2 are lowercase.
+            
+            if (recipient) {
+                io.to(recipient).emit("receive_notification", message);
+                console.log(`Emitted receive_notification to recipient ${recipient}`);
+            }
         });
 
         socket.on("disconnect", () => {

@@ -27,10 +27,11 @@ CREATE TABLE "messages" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"conversation_id" uuid NOT NULL,
 	"sender_id" uuid NOT NULL,
-	"ciphertext" text NOT NULL,
-	"iv" text NOT NULL,
-	"key_id" uuid NOT NULL,
-	"sent_at" timestamp DEFAULT now()
+	"content" text,
+	"iv" text,
+	"ciphertext" text,
+	"tag" text,
+	"created_at" timestamp DEFAULT now()
 );
 --> statement-breakpoint
 CREATE TABLE "session_keys" (

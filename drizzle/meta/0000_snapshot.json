@@ -1,5 +1,5 @@
 {
-  "id": "242d6cd9-0ffb-4bab-abf5-ebff456eb7ef",
+  "id": "eaa64cb0-58ed-4d5c-80bf-ad0d1f7ce345",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -201,26 +201,32 @@
           "primaryKey": false,
           "notNull": true
         },
-        "ciphertext": {
-          "name": "ciphertext",
+        "content": {
+          "name": "content",
           "type": "text",
           "primaryKey": false,
-          "notNull": true
+          "notNull": false
         },
         "iv": {
           "name": "iv",
           "type": "text",
           "primaryKey": false,
-          "notNull": true
+          "notNull": false
         },
-        "key_id": {
-          "name": "key_id",
-          "type": "uuid",
+        "ciphertext": {
+          "name": "ciphertext",
+          "type": "text",
           "primaryKey": false,
-          "notNull": true
+          "notNull": false
         },
-        "sent_at": {
-          "name": "sent_at",
+        "tag": {
+          "name": "tag",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
           "type": "timestamp",
           "primaryKey": false,
           "notNull": false,

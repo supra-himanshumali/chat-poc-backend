@@ -9,7 +9,9 @@ export const participantRoleEnum = pgEnum("participant_role", ["member", "admin"
 export const users = pgTable("users", {
   id: uuid("id").defaultRandom().primaryKey(),
   walletAddress: varchar("wallet_address", { length: 66 }).notNull().unique(),
+  walletPublicKey: text("wallet_public_key"), // Ed25519 public key from Starkey wallet (for signature verification)
   publicIdentityKey: text("public_identity_key").notNull(),
+  signature: text("signature").notNull(),
   createdAt: timestamp("created_at").defaultNow(),
   lastSeenAt: timestamp("last_seen_at"),
 });
@@ -36,7 +38,9 @@ export const messages = pgTable("messages", {
   id: uuid("id").defaultRandom().primaryKey(),
   conversationId: uuid("conversation_id").references(() => conversations.id).notNull(),
   senderId: uuid("sender_id").references(() => users.id).notNull(),
-  content: text("content").notNull(),
+  iv: text("iv"),
+  ciphertext: text("ciphertext"),
+  tag: text("tag"),
   createdAt: timestamp("created_at").defaultNow(),
 });
 

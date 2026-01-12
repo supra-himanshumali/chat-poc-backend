@@ -39,7 +39,7 @@ export const getOrCreateConversation = async (walletA: string, walletB: string) 
   return newConvo.id;
 };
 
-export const saveMessage = async (senderWallet: string, content: string, roomId: string) => {
+export const saveMessage = async (senderWallet: string, roomId: string, encryptionData: { iv: string, ciphertext: string, tag: string }) => {
   try {
     const [wallet1, wallet2] = roomId.split('_');
     const otherWallet = wallet1 === senderWallet ? wallet2 : wallet1;
@@ -50,7 +50,9 @@ export const saveMessage = async (senderWallet: string, content: string, roomId:
     await db.insert(messages).values({
       conversationId,
       senderId: sender.id,
-      content,
+      iv: encryptionData.iv,
+      ciphertext: encryptionData.ciphertext,
+      tag: encryptionData.tag,
     });
     console.log(`Message saved to DB for conversation ${conversationId}`);
   } catch (error) {
@@ -70,7 +72,9 @@ export const getMessages = async (roomId: string) => {
     const msgs = await db
       .select({
         id: messages.id,
-        content: messages.content,
+        iv: messages.iv,
+        ciphertext: messages.ciphertext,
+        tag: messages.tag,
         createdAt: messages.createdAt,
         sender: users.walletAddress
       })
@@ -130,10 +134,12 @@ export const getRecentChats = async (walletAddress: string) => {
             .limit(1);
             
         if (latestMsg.length > 0) {
-            console.log(`Found latest message for conversation ${convoId}: ${latestMsg[0].content}`);
+            console.log(`Found latest message for conversation ${convoId}`);
             recentChats.push({
                 id: latestMsg[0].id,
-                content: latestMsg[0].content,
+                iv: latestMsg[0].iv,
+                ciphertext: latestMsg[0].ciphertext,
+                tag: latestMsg[0].tag,
                 createdAt: latestMsg[0].createdAt,
                 roomId: [walletAddress, otherUserWallet].sort().join('_'),
                 otherUser: otherUserWallet

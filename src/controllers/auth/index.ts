@@ -5,13 +5,13 @@ const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key";
 
 export const auth = async (req: any, res: any) => {
     try {
-      const { walletAddress,publicIdentityKey } = req.body;
-      if (!walletAddress || !publicIdentityKey) {
+      const { walletAddress, walletPublicKey, publicIdentityKey, signature } = req.body;
+      if (!walletAddress || !walletPublicKey || !publicIdentityKey || !signature) {
         return res.status(400).json({ error: "Missing required fields" });
       }
-      console.log("Authenticating user:", walletAddress, publicIdentityKey);
+      console.log("Authenticating user:", walletAddress, "with wallet public key");
 
-      const user = await authService(walletAddress, publicIdentityKey);
+      const user = await authService(walletAddress, walletPublicKey, publicIdentityKey, signature);
      
       const token = jwt.sign(
         { walletAddress, publicIdentityKey },

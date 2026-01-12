@@ -1,6 +1,6 @@
 {
-  "id": "62ae4d58-abce-4722-855c-df849dbe98ec",
-  "prevId": "50289658-3e7e-494b-8137-134f511f654c",
+  "id": "610cc6ae-3079-4b7a-8d42-5cdec5275a81",
+  "prevId": "0425198f-e212-4742-9f8d-91f07487b020",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -201,11 +201,23 @@
           "primaryKey": false,
           "notNull": true
         },
-        "content": {
-          "name": "content",
+        "iv": {
+          "name": "iv",
           "type": "text",
           "primaryKey": false,
-          "notNull": true
+          "notNull": false
+        },
+        "ciphertext": {
+          "name": "ciphertext",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tag": {
+          "name": "tag",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
         },
         "created_at": {
           "name": "created_at",
@@ -341,6 +353,12 @@
         },
         "public_identity_key": {
           "name": "public_identity_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "signature": {
+          "name": "signature",
           "type": "text",
           "primaryKey": false,
           "notNull": true
